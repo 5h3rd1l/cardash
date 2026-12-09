@@ -54,6 +54,7 @@ GitHub runs the same command on every pull request.
 | Change how a tile finds its app | `Tiles.resolve()` and `Keywords.java` (with a test in `KeywordsTest.java`) |
 | Add a theme | A layout `res/layout/home_<name>.xml`, a `Theme.CleanDash.<Name>` style in `res/values/themes.xml`, colours in `colors.xml`, and one line in `HomeTheme.java` |
 | Change now playing | `NowPlaying.java` (reading media sessions) and `MainActivity.bindMedia()` |
+| Show your own car | `CarView.java`: pictures named `car_<car>_<colour>.webp` in `app/src/cars/res/drawable-nodpi/`, plus `app/src/cars/res/raw/keep_cars.xml` so the shrinker keeps them. That folder is git-ignored: car renders are rarely free to publish. Builds without it show no car, and Color Cards keeps its EQ card |
 
 **How a Home layout works:** each tile is any view with `android:tag` set to a tile id (`radio`, `music`,
 `bluetooth`, `maps`, `carplay`, `settings`, `eq`, `apps`). Inside it, the views tagged `icon`, `label` and `hint` are

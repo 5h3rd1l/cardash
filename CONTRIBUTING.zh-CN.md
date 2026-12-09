@@ -45,6 +45,7 @@
 | 修改图块查找应用的方式 | `Tiles.resolve()` 和 `Keywords.java`（在 `KeywordsTest.java` 中加测试） |
 | 添加主题 | 一个布局 `res/layout/home_<名称>.xml`，`res/values/themes.xml` 中的 `Theme.CleanDash.<名称>` 样式，`colors.xml` 中的颜色，以及 `HomeTheme.java` 中的一行 |
 | 修改正在播放 | `NowPlaying.java`（读取媒体会话）和 `MainActivity.bindMedia()` |
+| 显示你自己的车 | `CarView.java`：图片放在 `app/src/cars/res/drawable-nodpi/`，命名为 `car_<车型>_<颜色>.webp`，再加上 `app/src/cars/res/raw/keep_cars.xml`，防止资源压缩把图片删掉。这个文件夹不进 git：车的渲染图通常不能公开发布。没有这个文件夹的构建不显示车，Color Cards 保留 EQ 卡片 |
 
 **主屏幕布局的工作方式：** 任何设置了 `android:tag` 为图块 id（`radio`、`music`、`bluetooth`、`maps`、`carplay`、`settings`、`eq`、`apps`）的控件都是一个图块。图块里 tag 为 `icon`、`label` 和 `hint` 的控件会被自动填充。同一个图块可以在布局中出现两次。时钟容器的 id 是 `clock`，主屏幕按钮是 `set_home`，媒体卡片的各部分是 `media_card`、`media_art`、`media_title`、`media_artist`、`media_state`、`media_source`、`media_progress`、`media_prev`、`media_play` 和 `media_next`，媒体相关的都可以省略。复制一个现有的 `home_*.xml` 再修改即可。
 

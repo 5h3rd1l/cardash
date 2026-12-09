@@ -84,6 +84,7 @@ public class MainActivity extends Activity {
             return true;
         });
 
+        showCarCard();
         findTiles(findViewById(android.R.id.content));
         nowPlaying = new NowPlaying(this, this::bindMedia);
         setUpMedia();
@@ -143,6 +144,15 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         // As Home there is nothing behind this screen; as an ordinary app, Back leaves it.
         if (!HomeRole.isHome(this)) super.onBackPressed();
+    }
+
+    /** Color Cards shows the owner's car in place of EQ, in a build that has pictures of it. */
+    private void showCarCard() {
+        View car = findViewById(R.id.cards_car);
+        View eq = findViewById(R.id.cards_eq);
+        if (car == null || eq == null || !CarView.hasPictures(this)) return;
+        car.setVisibility(View.VISIBLE);
+        eq.setVisibility(View.GONE);
     }
 
     private void findTiles(View view) {

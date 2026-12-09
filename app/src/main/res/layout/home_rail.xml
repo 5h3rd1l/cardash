@@ -119,9 +119,11 @@
                     android:textSize="24sp" />
             </LinearLayout>
 
-            <Space
+            <!-- The owner's car, if this build has pictures of it (CarView); otherwise empty space. -->
+            <io.github.donnyyu.cleandash.CarView
                 android:layout_width="0dp"
-                android:layout_height="1dp"
+                android:layout_height="230dp"
+                android:layout_marginStart="24dp"
                 android:layout_weight="1" />
 
             <TextView

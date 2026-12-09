@@ -37,6 +37,12 @@ android {
         }
     }
 
+    // Pictures of the owner's own cars, for the car slot on Driver Rail, Instrument and Color Cards. They are kept out
+    // of git (see CONTRIBUTING.md) and only built in when the folder exists; without them the slot stays empty.
+    if (file('src/cars/res').exists()) {
+        sourceSets.main.res.srcDirs += 'src/cars/res'
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
