@@ -33,3 +33,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Pictures of the owner's own cars (see CONTRIBUTING.md): built in when present, never published
+app/src/cars/

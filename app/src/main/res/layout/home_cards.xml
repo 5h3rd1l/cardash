@@ -200,12 +200,29 @@
                 <TextView style="@style/Cards.CardHint" android:text="@string/bluetooth_hint" />
             </LinearLayout>
 
-            <LinearLayout style="@style/Cards.Card" android:background="@drawable/cards_eq" android:tag="eq">
+            <!-- EQ, or, in a build with pictures of the owner's car, the car instead (MainActivity picks one). -->
+            <LinearLayout
+                android:id="@+id/cards_eq"
+                style="@style/Cards.Card"
+                android:background="@drawable/cards_eq"
+                android:tag="eq">
                 <ImageView style="@style/Cards.CardIcon" android:tag="icon" />
                 <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
                 <TextView style="@style/Cards.CardLabel" android:tag="label" />
                 <TextView style="@style/Cards.CardHint" android:text="@string/eq_hint" />
             </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/cards_car"
+                style="@style/Cards.Card"
+                android:background="@drawable/cards_eq"
+                android:visibility="gone">
+                <io.github.donnyyu.cleandash.CarView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="-10dp"
+                    android:layout_marginEnd="-10dp" />
+            </FrameLayout>
 
             <LinearLayout style="@style/Cards.Card" android:background="@drawable/cards_settings" android:tag="settings">
                 <ImageView style="@style/Cards.CardIcon" android:tag="icon" />

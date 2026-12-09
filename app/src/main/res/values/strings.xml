@@ -39,6 +39,7 @@
     <string name="eq_hint">Sound</string>
     <string name="settings_hint">Car and system</string>
     <string name="apps_hint">Everything installed</string>
+    <string name="car_description">Your car. Tap for the next colour, hold for the next car.</string>
 
     <string name="media_source">Media</string>
     <string name="media_playing">Now playing</string>
