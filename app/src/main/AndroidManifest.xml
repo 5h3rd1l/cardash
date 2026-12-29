@@ -3,6 +3,10 @@
 
     <!-- No INTERNET permission: the launcher only opens apps that are already installed. -->
 
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only for opening at startup on Android 10 and newer. See Startup.java. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <!-- Android 11+ package visibility: the app drawer lists launchable apps, and the tiles look up
          head-unit apps whose screens have no LAUNCHER entry (EQ, car settings). See Tiles.java. -->
     <queries>
@@ -23,6 +27,9 @@
         </intent>
         <intent>
             <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
         <!-- Topway TS10/TS18 (DoFun) -->
         <package android:name="com.tw.radio" />
@@ -77,6 +84,16 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity-alias>
+
+        <receiver
+            android:name=".Startup"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Holding notification access is what lets the Home media card read other apps' media sessions.
              See MediaListener.java. -->

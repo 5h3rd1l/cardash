@@ -14,6 +14,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.media.session.MediaController;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -21,6 +22,7 @@ import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -69,6 +71,13 @@ public class MainActivity extends Activity {
         }
     };
 
+    private final BroadcastReceiver screenChanged = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            Startup.onScreen(context, Intent.ACTION_SCREEN_ON.equals(intent.getAction()));
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         HomeTheme theme = HomeTheme.current(this);
@@ -95,6 +104,9 @@ public class MainActivity extends Activity {
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         filter.addDataScheme("package");
         registerReceiver(packagesChanged, filter);
+        IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        screen.addAction(Intent.ACTION_SCREEN_OFF);
+        registerReceiver(screenChanged, screen);
         headlightsChanged = NightMode.register(this, this::showCurrentTheme);
         loadApps();
     }
@@ -108,10 +120,24 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Startup.showing = true;
+        Startup.greetAfterBoot(this);
         setHome.setVisibility(HomeRole.isHome(this) ? View.GONE : View.VISIBLE);
         refreshTiles();
         // Notification access may have just been granted in Settings.
         bindMedia();
+    }
+
+    @Override
+    protected void onPause() {
+        Startup.showing = false;
+        super.onPause();
+    }
+
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        Startup.touched = true;
     }
 
     @Override
@@ -125,6 +151,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         unregisterReceiver(packagesChanged);
         unregisterReceiver(headlightsChanged);
+        unregisterReceiver(screenChanged);
         super.onDestroy();
     }
 
@@ -403,8 +430,13 @@ public class MainActivity extends Activity {
     }
 
     private void showMenu() {
+        boolean autoOpen = Startup.autoOpen(this);
+        boolean bluetooth = BluetoothSound.atStartup(this);
         String[] items = {getString(R.string.menu_theme), getString(R.string.menu_night_theme),
-                getString(R.string.menu_home), getString(R.string.menu_reset)};
+                getString(R.string.menu_home), getString(R.string.menu_reset),
+                getString(autoOpen ? R.string.menu_startup_on : R.string.menu_startup_off),
+                getString(R.string.menu_welcome), getString(R.string.menu_bluetooth_now),
+                getString(bluetooth ? R.string.menu_bluetooth_on : R.string.menu_bluetooth_off)};
         new AlertDialog.Builder(this)
                 .setItems(items, (dialog, which) -> {
                     if (which == 0) {
@@ -413,11 +445,57 @@ public class MainActivity extends Activity {
                         chooseNightTheme();
                     } else if (which == 2) {
                         HomeRole.request(this);
-                    } else {
+                    } else if (which == 3) {
                         Tiles.clearPicks(this);
                         refreshTiles();
+                    } else if (which == 4) {
+                        setAutoOpen(!autoOpen);
+                    } else if (which == 5) {
+                        editWelcome();
+                    } else if (which == 6) {
+                        if (!BluetoothSound.switchNow(this)) {
+                            Toast.makeText(this, R.string.bluetooth_unsupported, Toast.LENGTH_LONG).show();
+                        }
+                    } else {
+                        BluetoothSound.setAtStartup(this, !bluetooth);
+                        Toast.makeText(this, bluetooth ? R.string.menu_bluetooth_off : R.string.menu_bluetooth_on,
+                                Toast.LENGTH_SHORT).show();
                     }
                 })
+                .show();
+    }
+
+    private void setAutoOpen(boolean on) {
+        Startup.setAutoOpen(this, on);
+        Toast.makeText(this, on ? R.string.menu_startup_on : R.string.menu_startup_off, Toast.LENGTH_SHORT).show();
+        if (!Startup.needsPermission(this)) return;
+        new AlertDialog.Builder(this)
+                .setMessage(R.string.startup_permission)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (ActivityNotFoundException | SecurityException e) {
+                        Toast.makeText(this, R.string.startup_no_settings, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void editWelcome() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(Welcome.getMessage(this));
+        input.setSelection(input.length());
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.welcome_title)
+                .setView(input)
+                .setPositiveButton(R.string.welcome_save, (dialog, which) -> {
+                    Welcome.setMessage(this, input.getText().toString());
+                    Welcome.play(this, () -> Toast.makeText(this, R.string.welcome_no_voice, Toast.LENGTH_LONG).show());
+                })
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 

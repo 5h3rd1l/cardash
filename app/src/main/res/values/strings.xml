@@ -19,6 +19,18 @@
     <string name="menu_home">Home screen settings</string>
     <string name="menu_reset">Reset all tiles to Automatic</string>
     <string name="close">Close</string>
+    <string name="menu_startup_on">Open when the car starts: on</string>
+    <string name="menu_startup_off">Open when the car starts: off</string>
+    <string name="startup_permission">This Android version only lets CleanDash open by itself if you allow it to display over other apps.</string>
+    <string name="startup_no_settings">This unit has no screen for that permission.</string>
+    <string name="menu_bluetooth_now">Switch sound to Bluetooth now</string>
+    <string name="menu_bluetooth_on">Bluetooth sound when the car starts: on</string>
+    <string name="menu_bluetooth_off">Bluetooth sound when the car starts: off</string>
+    <string name="bluetooth_unsupported">This unit\'s Bluetooth app doesn\'t support that.</string>
+    <string name="menu_welcome">Welcome message</string>
+    <string name="welcome_title">Welcome message (empty = off)</string>
+    <string name="welcome_save">Save and play</string>
+    <string name="welcome_no_voice">Saved, but this unit has no working text-to-speech voice, so it is only shown.</string>
 
     <string name="menu_theme">Theme</string>
     <string name="menu_night_theme">Night theme (headlights on)</string>

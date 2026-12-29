@@ -1,3 +1,8 @@
+> **Personal build of [donnyyu/CleanDash](https://github.com/donnyyu/CleanDash) (MIT).** Adds: opening when the car
+> starts, a spoken welcome message, and switching the sound to Bluetooth at startup on Topway units. Not yet tested
+> on a car. [Download the APK](https://github.com/5h3rd1l/cardash/releases/latest/download/car.apk). It is signed
+> with a different key, so uninstall the original CleanDash first.
+
 <img src="docs/logo.svg" width="96" alt="CleanDash logo">
 
 # CleanDash
